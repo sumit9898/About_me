@@ -135,7 +135,8 @@ h1 span { display: block; }
 .lede { max-width: 33em; margin-top: 30px; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .hero-pic { position: relative; align-self: end; }
-.hero-pic img { width: 112%; max-width: none; height: auto; margin-left: -8%; }
+/* Height-limited so the hair stays clear of the navigation */
+.hero-pic img { width: min(100%, (min(100svh, 940px) - 110px) * .961); height: auto; margin-inline: auto; }
 .now { position: absolute; left: 0; bottom: 44px; width: 270px; padding: 16px 20px; border-radius: 24px; font-size: .9375rem; line-height: 1.4; }
 .now strong { display: block; font-weight: 650; }
 
@@ -246,7 +247,7 @@ h1 span { display: block; }
   .actions { margin-top: 26px; gap: 10px; }
   .actions .btn { padding-inline: 19px; }
   .hero-pic { margin-inline: calc(var(--gutter) * -1); }
-  .hero-pic img { width: 116%; margin-left: -6%; }
+  .hero-pic img { width: min(92%, 560px); }
   .now { left: var(--gutter); right: var(--gutter); bottom: 20px; width: auto; }
   .reach, .job, .tube-head, .edu-grid, .beyond { grid-template-columns: minmax(0, 1fr); }
   .job > header { position: static; }
