@@ -291,12 +291,12 @@ h1 span { display: block; }
   .now { animation: rise .9s var(--ease) .45s backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
 
-  /* Lines leave Singapore once the map is on screen; each pin lands as its line arrives */
+  /* Lines leave Singapore on the way down and return on the way up; pins follow their lines */
   .arc { stroke-dasharray: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.45, 0, .2, 1); }
   .pin { transition: opacity .35s .95s; }
   .names { transition: opacity .5s .9s; }
-  .map.wait .arc { stroke-dashoffset: 1; }
-  .map.wait .pin, .map.wait .names { opacity: 0; }
+  .map.wait .arc { stroke-dashoffset: 1; transition-duration: .9s; }
+  .map.wait .pin, .map.wait .names { opacity: 0; transition: opacity .2s; }
 
   @supports (animation-timeline: view()) {
     .player { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
