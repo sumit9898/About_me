@@ -1,59 +1,298 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sumit Chakrabarti</title>
+  <meta name="description" content="Sumit Chakrabarti is a Senior Consultant at Murex in Singapore, working on SaaS, DevOps and AI automation, and the host of Sorted with Sumit on YouTube.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Sumit Chakrabarti">
+  <meta property="og:description" content="Senior Consultant at Murex in Singapore. Host of Sorted with Sumit on YouTube.">
+  <meta property="og:url" content="https://sumit9898.github.io/About_me/">
+  <meta property="og:image" content="https://sumit9898.github.io/About_me/images/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eef3fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#05070f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="16x16">
+  <link rel="preload" href="images/portrait.webp" as="image" imagesrcset="images/portrait-900.webp 900w, images/portrait.webp 1615w" imagesizes="(max-width: 860px) 110vw, 54vw">
+  <script>
+    // Apply a saved theme before first paint. With nothing saved, the system setting wins.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather&family=Montserrat&family=Sacramento&display=swap" rel="stylesheet">
 </head>
-
 <body>
-  <div class="top">
-    <img class="top-cloud" src="./images/cloud.png" alt="cloud-img">
-    <h1>I'm Sumit</h1>
-    <h2><span class="pro1">a <span class="pro">pro</span>grammer</span></h2>
-    <img class="bottom-cloud" src="./images/cloud.png" alt="cloud-img">
-    <img src="./images/mountain.png" alt="mountain-img">
-  </div>
-  <div class="middle-container">
-    <div class="profile">
-      <img class="profile-img" src="./images/profile.png" alt="">
-      <h2>Hello.</h2>
-      <p class="intro">I am the Co-founder of Devriel Technologies. I love playing the guitar, quizzing and debating. </p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="bar-glass glass">
+      <a class="bar-name" href="#top">Sumit Chakrabarti</a>
+      <nav class="bar-links" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 9h16"/><path class="m2" d="M4 15h16"/></svg>
+      </button>
     </div>
-    <hr>
-    <div class="skills">
-      <h2>My Skills.</h2>
-      <div class="skill-row">
-        <img class="python-gif" src="./images/giphy(3).gif" alt="">
-        <h3>Python Programming</h3>
-        <p>I have worked on projects using Python with the NumPy and Pandas frameworks.</p>
+    <nav class="menu glass" id="menu" aria-label="Menu" hidden>
+      <a href="#work">Work</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Wallpaper ribbons, reused by the hero, YouTube and contact sections -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--w1a)"/><stop offset="1" stop-color="var(--w1b)"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="var(--w2a)"/><stop offset="1" stop-color="var(--w2b)"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0"><stop stop-color="var(--w3a)"/><stop offset="1" stop-color="var(--w3b)"/></linearGradient>
+      <linearGradient id="g4" x1="0" y1="1" x2="1" y2="0"><stop stop-color="var(--w4a)"/><stop offset="1" stop-color="var(--w4b)"/></linearGradient>
+      <symbol id="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <rect width="1600" height="1000" fill="url(#g1)"/>
+        <path fill="url(#g2)" d="M0 720C300 760 520 560 760 380S1280 60 1600 90V1000H0Z"/>
+        <path fill="url(#g3)" d="M0 860C340 880 640 760 880 560S1330 260 1600 300V1000H0Z"/>
+        <path fill="url(#g4)" d="M0 960C420 980 760 930 1010 770S1390 520 1600 540V1000H0Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <svg class="wall" aria-hidden="true"><use href="#wall"/></svg>
+      <div class="hero-in">
+        <div class="hero-text">
+          <h1>Sumit <span>Chakrabarti</span></h1>
+          <p class="lede">I’m a Senior Consultant at Murex in Singapore, working where engineering meets finance. On YouTube, I help young Indians get sorted with money and careers.</p>
+          <div class="actions">
+            <a class="btn btn-main" href="#work">See my work</a>
+            <a class="btn glass" href="https://www.youtube.com/@sortedwithsumit">Watch on YouTube</a>
+          </div>
+        </div>
+        <div class="hero-pic">
+          <img src="images/portrait.webp" srcset="images/portrait-900.webp 900w, images/portrait.webp 1615w" sizes="(max-width: 860px) 110vw, 54vw" width="1615" height="1240" alt="Sumit smiling, wearing glasses and a light blue shirt" fetchpriority="high">
+          <p class="now glass"><strong>What I’m on now</strong>SaaS implementation, and AI agents that automate operations</p>
+        </div>
       </div>
-      <div class="skill-row">
-        <img class="guitar-gif" src="./images/giphy(2).gif" alt="">
-        <h3>Singing and playing the guitar </h3>
-        <p>I learnt how to play the guitar using lessons on YouTube and I haven't stopped since.</p>
+    </section>
+
+    <section class="wrap story">
+      <h2 class="sr">About</h2>
+      <p id="story">I co-founded a technology company while I was still at college in Kolkata. I’ve now spent more than five years in the field, most of them delivering large platforms for major financial institutions. These days I’m building the AI tools that change how that work gets done.</p>
+    </section>
+
+    <section class="wrap reach">
+      <div class="reach-text">
+        <h2>Delivered in five markets across Asia‑Pacific.</h2>
+        <p>At Murex I’ve worked with major financial institutions in each of these countries, delivering enterprise projects and leading technical workstreams on platform implementations and upgrades.</p>
+        <ul class="places">
+          <li>Singapore <span>Home base</span></li>
+          <li>Thailand</li>
+          <li>India</li>
+          <li>South Korea</li>
+          <li>Australia</li>
+        </ul>
       </div>
-    </div>
-    <hr>
-    <div class="contact-me">
-      <h2>Get In Touch</h2>
-      <h3>If you want to talk more</h3>
-      <p class="outro">I'd love to know what you have in store</p>
-      <a class="btn" href="mailto:sumitgeneralmail@gmail.com">CONTACT ME</a>
-    </div>
-  </div>
+      <svg class="map" viewBox="0 0 1000 950" role="img" aria-label="Dot map of Asia-Pacific highlighting Singapore, Thailand, India, South Korea and Australia">
+        <path class="land" d="M8 8h0M23 8h0M37 8h0M52 8h0M66 8h0M81 8h0M95 8h0M110 8h0M124 8h0M139 8h0M153 8h0M168 8h0M182 8h0M197 8h0M211 8h0M226 8h0M240 8h0M255 8h0M269 8h0M284 8h0M298 8h0M313 8h0M327 8h0M342 8h0M356 8h0M371 8h0M385 8h0M400 8h0M414 8h0M429 8h0M443 8h0M458 8h0M472 8h0M487 8h0M501 8h0M516 8h0M530 8h0M545 8h0M559 8h0M574 8h0M588 8h0M603 8h0M617 8h0M632 8h0M646 8h0M661 8h0M675 8h0M690 8h0M704 8h0M719 8h0M733 8h0M748 8h0M762 8h0M15 21h0M30 21h0M44 21h0M59 21h0M73 21h0M88 21h0M102 21h0M117 21h0M131 21h0M146 21h0M160 21h0M175 21h0M189 21h0M204 21h0M218 21h0M233 21h0M247 21h0M262 21h0M276 21h0M291 21h0M305 21h0M320 21h0M334 21h0M349 21h0M363 21h0M378 21h0M392 21h0M407 21h0M421 21h0M436 21h0M450 21h0M465 21h0M479 21h0M494 21h0M508 21h0M523 21h0M537 21h0M552 21h0M566 21h0M581 21h0M595 21h0M610 21h0M624 21h0M639 21h0M653 21h0M668 21h0M682 21h0M697 21h0M711 21h0M726 21h0M740 21h0M755 21h0M8 33h0M23 33h0M37 33h0M52 33h0M66 33h0M81 33h0M95 33h0M110 33h0M124 33h0M139 33h0M153 33h0M168 33h0M182 33h0M197 33h0M211 33h0M226 33h0M240 33h0M255 33h0M269 33h0M284 33h0M298 33h0M313 33h0M327 33h0M342 33h0M356 33h0M371 33h0M385 33h0M400 33h0M414 33h0M429 33h0M443 33h0M458 33h0M472 33h0M487 33h0M501 33h0M516 33h0M530 33h0M545 33h0M559 33h0M574 33h0M588 33h0M603 33h0M617 33h0M632 33h0M646 33h0M661 33h0M675 33h0M690 33h0M704 33h0M719 33h0M733 33h0M748 33h0M806 33h0M820 33h0M15 46h0M30 46h0M44 46h0M59 46h0M73 46h0M88 46h0M102 46h0M117 46h0M131 46h0M146 46h0M160 46h0M175 46h0M189 46h0M204 46h0M218 46h0M233 46h0M247 46h0M262 46h0M276 46h0M291 46h0M305 46h0M320 46h0M334 46h0M349 46h0M363 46h0M378 46h0M392 46h0M407 46h0M421 46h0M436 46h0M450 46h0M465 46h0M479 46h0M494 46h0M508 46h0M523 46h0M537 46h0M552 46h0M566 46h0M581 46h0M595 46h0M610 46h0M624 46h0M639 46h0M653 46h0M668 46h0M682 46h0M697 46h0M711 46h0M726 46h0M813 46h0M827 46h0M8 58h0M23 58h0M37 58h0M52 58h0M66 58h0M81 58h0M95 58h0M110 58h0M124 58h0M139 58h0M153 58h0M168 58h0M182 58h0M197 58h0M211 58h0M226 58h0M240 58h0M255 58h0M269 58h0M284 58h0M298 58h0M313 58h0M327 58h0M342 58h0M356 58h0M371 58h0M385 58h0M400 58h0M414 58h0M429 58h0M443 58h0M458 58h0M472 58h0M487 58h0M501 58h0M516 58h0M530 58h0M545 58h0M559 58h0M574 58h0M588 58h0M603 58h0M617 58h0M632 58h0M646 58h0M661 58h0M675 58h0M690 58h0M791 58h0M820 58h0M15 71h0M30 71h0M44 71h0M59 71h0M73 71h0M88 71h0M102 71h0M117 71h0M131 71h0M146 71h0M160 71h0M175 71h0M189 71h0M204 71h0M218 71h0M233 71h0M247 71h0M262 71h0M276 71h0M291 71h0M305 71h0M320 71h0M334 71h0M349 71h0M363 71h0M378 71h0M392 71h0M407 71h0M421 71h0M436 71h0M450 71h0M465 71h0M479 71h0M494 71h0M508 71h0M523 71h0M537 71h0M552 71h0M566 71h0M581 71h0M595 71h0M610 71h0M624 71h0M639 71h0M653 71h0M668 71h0M682 71h0M798 71h0M8 84h0M23 84h0M37 84h0M52 84h0M66 84h0M81 84h0M95 84h0M110 84h0M124 84h0M139 84h0M153 84h0M168 84h0M182 84h0M197 84h0M211 84h0M226 84h0M240 84h0M255 84h0M269 84h0M284 84h0M298 84h0M313 84h0M327 84h0M342 84h0M356 84h0M371 84h0M385 84h0M400 84h0M414 84h0M429 84h0M443 84h0M458 84h0M472 84h0M487 84h0M501 84h0M516 84h0M530 84h0M545 84h0M559 84h0M574 84h0M588 84h0M603 84h0M632 84h0M646 84h0M661 84h0M675 84h0M791 84h0M806 84h0M15 96h0M30 96h0M44 96h0M59 96h0M73 96h0M88 96h0M102 96h0M117 96h0M131 96h0M146 96h0M160 96h0M175 96h0M189 96h0M204 96h0M218 96h0M233 96h0M247 96h0M262 96h0M276 96h0M291 96h0M305 96h0M320 96h0M334 96h0M349 96h0M363 96h0M378 96h0M392 96h0M407 96h0M421 96h0M436 96h0M450 96h0M465 96h0M479 96h0M494 96h0M508 96h0M523 96h0M537 96h0M552 96h0M566 96h0M581 96h0M653 96h0M668 96h0M798 96h0M8 109h0M23 109h0M37 109h0M52 109h0M66 109h0M81 109h0M95 109h0M110 109h0M124 109h0M139 109h0M153 109h0M168 109h0M182 109h0M197 109h0M211 109h0M226 109h0M240 109h0M255 109h0M269 109h0M284 109h0M298 109h0M313 109h0M327 109h0M342 109h0M356 109h0M371 109h0M385 109h0M400 109h0M414 109h0M429 109h0M443 109h0M458 109h0M472 109h0M487 109h0M501 109h0M516 109h0M530 109h0M545 109h0M559 109h0M574 109h0M661 109h0M791 109h0M15 122h0M30 122h0M44 122h0M59 122h0M73 122h0M88 122h0M102 122h0M117 122h0M131 122h0M146 122h0M160 122h0M175 122h0M189 122h0M204 122h0M218 122h0M233 122h0M247 122h0M262 122h0M276 122h0M291 122h0M305 122h0M320 122h0M334 122h0M349 122h0M363 122h0M378 122h0M392 122h0M407 122h0M421 122h0M436 122h0M450 122h0M465 122h0M479 122h0M494 122h0M508 122h0M523 122h0M537 122h0M552 122h0M566 122h0M581 122h0M595 122h0M610 122h0M624 122h0M784 122h0M798 122h0M8 134h0M23 134h0M37 134h0M52 134h0M66 134h0M81 134h0M95 134h0M110 134h0M124 134h0M139 134h0M153 134h0M168 134h0M182 134h0M197 134h0M211 134h0M226 134h0M240 134h0M255 134h0M269 134h0M284 134h0M298 134h0M313 134h0M327 134h0M342 134h0M356 134h0M371 134h0M385 134h0M400 134h0M414 134h0M429 134h0M443 134h0M458 134h0M472 134h0M487 134h0M501 134h0M516 134h0M530 134h0M545 134h0M559 134h0M574 134h0M588 134h0M603 134h0M762 134h0M777 134h0M791 134h0M15 147h0M30 147h0M44 147h0M59 147h0M73 147h0M88 147h0M102 147h0M117 147h0M131 147h0M146 147h0M160 147h0M175 147h0M189 147h0M218 147h0M233 147h0M247 147h0M262 147h0M276 147h0M291 147h0M305 147h0M320 147h0M334 147h0M349 147h0M363 147h0M378 147h0M392 147h0M407 147h0M421 147h0M436 147h0M450 147h0M465 147h0M479 147h0M494 147h0M508 147h0M523 147h0M537 147h0M552 147h0M566 147h0M581 147h0M726 147h0M740 147h0M755 147h0M769 147h0M8 159h0M23 159h0M37 159h0M52 159h0M66 159h0M81 159h0M95 159h0M110 159h0M124 159h0M139 159h0M153 159h0M168 159h0M226 159h0M240 159h0M255 159h0M269 159h0M284 159h0M298 159h0M313 159h0M327 159h0M342 159h0M356 159h0M371 159h0M385 159h0M400 159h0M414 159h0M429 159h0M443 159h0M458 159h0M472 159h0M487 159h0M501 159h0M516 159h0M530 159h0M545 159h0M559 159h0M574 159h0M588 159h0M603 159h0M704 159h0M733 159h0M748 159h0M15 172h0M30 172h0M44 172h0M59 172h0M73 172h0M88 172h0M102 172h0M117 172h0M131 172h0M146 172h0M160 172h0M175 172h0M233 172h0M247 172h0M262 172h0M276 172h0M291 172h0M305 172h0M320 172h0M334 172h0M349 172h0M363 172h0M378 172h0M392 172h0M407 172h0M421 172h0M436 172h0M450 172h0M465 172h0M479 172h0M494 172h0M508 172h0M523 172h0M537 172h0M552 172h0M566 172h0M581 172h0M595 172h0M610 172h0M711 172h0M8 185h0M23 185h0M37 185h0M52 185h0M66 185h0M81 185h0M95 185h0M110 185h0M124 185h0M139 185h0M153 185h0M168 185h0M226 185h0M240 185h0M255 185h0M269 185h0M284 185h0M298 185h0M313 185h0M327 185h0M342 185h0M356 185h0M371 185h0M385 185h0M400 185h0M414 185h0M429 185h0M443 185h0M458 185h0M472 185h0M487 185h0M501 185h0M516 185h0M530 185h0M545 185h0M559 185h0M574 185h0M588 185h0M603 185h0M704 185h0M15 197h0M30 197h0M44 197h0M59 197h0M73 197h0M88 197h0M102 197h0M117 197h0M131 197h0M146 197h0M160 197h0M247 197h0M262 197h0M276 197h0M291 197h0M305 197h0M320 197h0M334 197h0M349 197h0M363 197h0M378 197h0M392 197h0M407 197h0M421 197h0M436 197h0M450 197h0M465 197h0M479 197h0M494 197h0M508 197h0M523 197h0M537 197h0M552 197h0M566 197h0M581 197h0M595 197h0M8 210h0M23 210h0M37 210h0M52 210h0M66 210h0M81 210h0M95 210h0M110 210h0M124 210h0M139 210h0M153 210h0M240 210h0M255 210h0M269 210h0M284 210h0M298 210h0M313 210h0M327 210h0M342 210h0M356 210h0M371 210h0M385 210h0M400 210h0M414 210h0M429 210h0M443 210h0M458 210h0M472 210h0M487 210h0M501 210h0M516 210h0M530 210h0M545 210h0M559 210h0M574 210h0M588 210h0M603 210h0M15 222h0M30 222h0M44 222h0M59 222h0M73 222h0M88 222h0M102 222h0M117 222h0M131 222h0M146 222h0M247 222h0M262 222h0M276 222h0M291 222h0M305 222h0M320 222h0M334 222h0M392 222h0M407 222h0M421 222h0M436 222h0M450 222h0M465 222h0M479 222h0M494 222h0M508 222h0M523 222h0M537 222h0M552 222h0M566 222h0M581 222h0M595 222h0M610 222h0M23 235h0M37 235h0M52 235h0M66 235h0M81 235h0M95 235h0M110 235h0M124 235h0M284 235h0M298 235h0M385 235h0M400 235h0M414 235h0M429 235h0M443 235h0M458 235h0M472 235h0M487 235h0M501 235h0M516 235h0M530 235h0M545 235h0M559 235h0M574 235h0M588 235h0M603 235h0M44 248h0M59 248h0M73 248h0M88 248h0M117 248h0M131 248h0M320 248h0M378 248h0M392 248h0M407 248h0M421 248h0M436 248h0M450 248h0M465 248h0M479 248h0M494 248h0M508 248h0M523 248h0M537 248h0M552 248h0M566 248h0M581 248h0M595 248h0M8 260h0M124 260h0M313 260h0M327 260h0M371 260h0M385 260h0M400 260h0M414 260h0M429 260h0M443 260h0M458 260h0M472 260h0M487 260h0M501 260h0M516 260h0M530 260h0M545 260h0M559 260h0M574 260h0M617 260h0M15 273h0M30 273h0M320 273h0M334 273h0M363 273h0M378 273h0M392 273h0M407 273h0M421 273h0M436 273h0M450 273h0M465 273h0M479 273h0M494 273h0M508 273h0M523 273h0M537 273h0M552 273h0M566 273h0M610 273h0M8 286h0M23 286h0M37 286h0M342 286h0M356 286h0M371 286h0M385 286h0M400 286h0M414 286h0M429 286h0M443 286h0M458 286h0M472 286h0M487 286h0M501 286h0M516 286h0M530 286h0M15 298h0M349 298h0M363 298h0M378 298h0M392 298h0M407 298h0M421 298h0M436 298h0M450 298h0M465 298h0M508 298h0M8 311h0M356 311h0M371 311h0M385 311h0M429 311h0M443 311h0M458 311h0M501 311h0M516 311h0M378 323h0M392 323h0M465 323h0M610 323h0M371 336h0M385 336h0M400 336h0M472 336h0M617 336h0M479 349h0M494 349h0M610 349h0M400 361h0M458 361h0M472 361h0M487 361h0M501 361h0M617 361h0M407 374h0M450 374h0M465 374h0M479 374h0M494 374h0M400 386h0M458 386h0M472 386h0M487 386h0M632 386h0M465 399h0M595 399h0M661 412h0M233 424h0M624 424h0M653 424h0M240 437h0M574 437h0M646 437h0M378 450h0M392 450h0M421 450h0M436 450h0M566 450h0M581 450h0M400 462h0M429 462h0M443 462h0M545 462h0M559 462h0M574 462h0M407 475h0M421 475h0M450 475h0M523 475h0M537 475h0M552 475h0M566 475h0M581 475h0M682 475h0M414 487h0M429 487h0M443 487h0M501 487h0M516 487h0M530 487h0M545 487h0M559 487h0M574 487h0M617 487h0M632 487h0M646 487h0M675 487h0M421 500h0M436 500h0M508 500h0M523 500h0M537 500h0M552 500h0M566 500h0M429 513h0M443 513h0M458 513h0M472 513h0M516 513h0M530 513h0M545 513h0M559 513h0M603 513h0M646 513h0M719 513h0M733 513h0M777 513h0M436 525h0M450 525h0M465 525h0M552 525h0M566 525h0M595 525h0M624 525h0M668 525h0M682 525h0M697 525h0M726 525h0M740 525h0M755 525h0M769 525h0M784 525h0M798 525h0M813 525h0M900 525h0M458 538h0M603 538h0M617 538h0M632 538h0M762 538h0M777 538h0M791 538h0M806 538h0M820 538h0M835 538h0M784 550h0M798 550h0M813 550h0M827 550h0M842 550h0M856 550h0M885 550h0M929 550h0M487 563h0M501 563h0M516 563h0M530 563h0M791 563h0M806 563h0M820 563h0M835 563h0M849 563h0M951 563h0M552 576h0M566 576h0M581 576h0M610 576h0M624 576h0M653 576h0M668 576h0M798 576h0M813 576h0M856 576h0M958 576h0M603 588h0M864 588h0M878 588h0"/>
+        <path class="hot" d="M400 311h0M414 311h0M407 323h0M421 323h0M436 323h0M450 323h0M414 336h0M429 336h0M443 336h0M458 336h0M407 349h0M421 349h0M436 349h0M450 349h0M465 349h0M414 361h0M429 361h0M443 361h0M436 374h0M407 399h0M414 412h0M429 437h0"/>
+        <path class="hot" d="M204 147h0M182 159h0M197 159h0M211 159h0M189 172h0M204 172h0M218 172h0M182 185h0M197 185h0M211 185h0M175 197h0M189 197h0M204 197h0M218 197h0M233 197h0M168 210h0M182 210h0M197 210h0M211 210h0M226 210h0M160 222h0M175 222h0M189 222h0M204 222h0M218 222h0M233 222h0M349 222h0M363 222h0M378 222h0M139 235h0M153 235h0M168 235h0M182 235h0M197 235h0M211 235h0M226 235h0M240 235h0M255 235h0M269 235h0M313 235h0M327 235h0M342 235h0M356 235h0M371 235h0M146 248h0M160 248h0M175 248h0M189 248h0M204 248h0M218 248h0M233 248h0M247 248h0M262 248h0M276 248h0M291 248h0M305 248h0M334 248h0M349 248h0M363 248h0M139 260h0M153 260h0M168 260h0M182 260h0M197 260h0M211 260h0M226 260h0M240 260h0M255 260h0M269 260h0M284 260h0M298 260h0M342 260h0M356 260h0M131 273h0M146 273h0M160 273h0M175 273h0M189 273h0M204 273h0M218 273h0M233 273h0M247 273h0M262 273h0M276 273h0M291 273h0M305 273h0M349 273h0M139 286h0M153 286h0M168 286h0M182 286h0M197 286h0M211 286h0M226 286h0M240 286h0M255 286h0M269 286h0M284 286h0M298 286h0M313 286h0M175 298h0M189 298h0M204 298h0M218 298h0M233 298h0M247 298h0M262 298h0M276 298h0M291 298h0M168 311h0M182 311h0M197 311h0M211 311h0M226 311h0M240 311h0M255 311h0M269 311h0M175 323h0M189 323h0M204 323h0M218 323h0M233 323h0M247 323h0M262 323h0M168 336h0M182 336h0M197 336h0M211 336h0M226 336h0M240 336h0M175 349h0M189 349h0M204 349h0M218 349h0M182 361h0M197 361h0M211 361h0M226 361h0M189 374h0M204 374h0M218 374h0M349 374h0M197 386h0M211 386h0M226 386h0M204 399h0M218 399h0M211 412h0"/>
+        <path class="hot" d="M675 109h0M668 122h0M682 122h0M675 134h0M690 134h0M668 147h0"/>
+        <path class="hot" d="M813 601h0M704 614h0M719 614h0M733 614h0M748 614h0M820 614h0M668 626h0M697 626h0M711 626h0M726 626h0M740 626h0M813 626h0M661 639h0M675 639h0M690 639h0M704 639h0M719 639h0M733 639h0M748 639h0M806 639h0M820 639h0M835 639h0M639 651h0M653 651h0M668 651h0M682 651h0M697 651h0M711 651h0M726 651h0M740 651h0M755 651h0M769 651h0M784 651h0M813 651h0M827 651h0M632 664h0M646 664h0M661 664h0M675 664h0M690 664h0M704 664h0M719 664h0M733 664h0M748 664h0M762 664h0M777 664h0M791 664h0M806 664h0M820 664h0M835 664h0M624 677h0M639 677h0M653 677h0M668 677h0M682 677h0M697 677h0M711 677h0M726 677h0M740 677h0M755 677h0M769 677h0M784 677h0M798 677h0M813 677h0M827 677h0M842 677h0M588 689h0M603 689h0M617 689h0M632 689h0M646 689h0M661 689h0M675 689h0M690 689h0M704 689h0M719 689h0M733 689h0M748 689h0M762 689h0M777 689h0M791 689h0M806 689h0M820 689h0M835 689h0M849 689h0M864 689h0M566 702h0M581 702h0M595 702h0M610 702h0M624 702h0M639 702h0M653 702h0M668 702h0M682 702h0M697 702h0M711 702h0M726 702h0M740 702h0M755 702h0M769 702h0M784 702h0M798 702h0M813 702h0M827 702h0M842 702h0M856 702h0M871 702h0M559 714h0M574 714h0M588 714h0M603 714h0M617 714h0M632 714h0M646 714h0M661 714h0M675 714h0M690 714h0M704 714h0M719 714h0M733 714h0M748 714h0M762 714h0M777 714h0M791 714h0M806 714h0M820 714h0M835 714h0M849 714h0M864 714h0M878 714h0M552 727h0M566 727h0M581 727h0M595 727h0M610 727h0M624 727h0M639 727h0M653 727h0M668 727h0M682 727h0M697 727h0M711 727h0M726 727h0M740 727h0M755 727h0M769 727h0M784 727h0M798 727h0M813 727h0M827 727h0M842 727h0M856 727h0M871 727h0M885 727h0M900 727h0M559 740h0M574 740h0M588 740h0M603 740h0M617 740h0M632 740h0M646 740h0M661 740h0M675 740h0M690 740h0M704 740h0M719 740h0M733 740h0M748 740h0M762 740h0M777 740h0M791 740h0M806 740h0M820 740h0M835 740h0M849 740h0M864 740h0M878 740h0M893 740h0M907 740h0M552 752h0M566 752h0M581 752h0M595 752h0M610 752h0M624 752h0M639 752h0M653 752h0M668 752h0M682 752h0M697 752h0M711 752h0M726 752h0M740 752h0M755 752h0M769 752h0M784 752h0M798 752h0M813 752h0M827 752h0M842 752h0M856 752h0M871 752h0M885 752h0M900 752h0M559 765h0M574 765h0M588 765h0M603 765h0M617 765h0M632 765h0M646 765h0M661 765h0M675 765h0M690 765h0M704 765h0M719 765h0M733 765h0M748 765h0M762 765h0M777 765h0M791 765h0M806 765h0M820 765h0M835 765h0M849 765h0M864 765h0M878 765h0M893 765h0M907 765h0M566 778h0M581 778h0M595 778h0M610 778h0M624 778h0M639 778h0M653 778h0M668 778h0M682 778h0M697 778h0M711 778h0M726 778h0M740 778h0M755 778h0M769 778h0M784 778h0M798 778h0M813 778h0M827 778h0M842 778h0M856 778h0M871 778h0M885 778h0M900 778h0M914 778h0M559 790h0M574 790h0M588 790h0M603 790h0M617 790h0M632 790h0M646 790h0M661 790h0M675 790h0M690 790h0M704 790h0M719 790h0M733 790h0M748 790h0M762 790h0M777 790h0M791 790h0M806 790h0M820 790h0M835 790h0M849 790h0M864 790h0M878 790h0M893 790h0M907 790h0M566 803h0M581 803h0M595 803h0M610 803h0M624 803h0M639 803h0M653 803h0M668 803h0M682 803h0M697 803h0M711 803h0M726 803h0M740 803h0M755 803h0M769 803h0M784 803h0M798 803h0M813 803h0M827 803h0M842 803h0M856 803h0M871 803h0M885 803h0M900 803h0M574 815h0M588 815h0M603 815h0M617 815h0M632 815h0M646 815h0M748 815h0M762 815h0M777 815h0M791 815h0M806 815h0M820 815h0M835 815h0M849 815h0M864 815h0M878 815h0M893 815h0M566 828h0M581 828h0M595 828h0M610 828h0M624 828h0M755 828h0M784 828h0M798 828h0M813 828h0M827 828h0M842 828h0M856 828h0M871 828h0M885 828h0M574 841h0M588 841h0M748 841h0M777 841h0M791 841h0M806 841h0M820 841h0M835 841h0M849 841h0M864 841h0M878 841h0M769 853h0M784 853h0M798 853h0M813 853h0M827 853h0M842 853h0M856 853h0M871 853h0M791 866h0M806 866h0M820 866h0M835 866h0M849 866h0M864 866h0M878 866h0M798 878h0M813 878h0M827 878h0M842 878h0M856 878h0M849 891h0M835 916h0M864 916h0M842 929h0M856 929h0M849 942h0M864 942h0"/>
+        <path class="arc" pathLength="1" d="M451 482Q300 330 206 304"/>
+        <path class="arc" pathLength="1" d="M451 482Q650 330 673 128"/>
+        <path class="arc" pathLength="1" d="M451 482Q720 540 864 821"/>
+        <path class="arc" pathLength="1" d="M451 482Q455 420 421 365"/>
+        <circle class="pin" cx="421" cy="365" r="9"/>
+        <circle class="pin" cx="206" cy="304" r="9"/>
+        <circle class="pin" cx="673" cy="128" r="9"/>
+        <circle class="pin" cx="864" cy="821" r="9"/>
+        <circle class="halo" cx="451" cy="482" r="30"/><circle class="pin home" cx="451" cy="482" r="13"/>
+      </svg>
+    </section>
 
+    <section class="wrap work" id="work">
+      <h2>Experience</h2>
 
-  <div class="bottom-container">
-    <a class="footer-link" href="https://www.linkedin.com/in/sumitchakrabartiofficial/">LinkedIn</a>
-    <a class="footer-link" href="https://www.devrieltech.com/">Devriel Technologies</a>
-    <p class="copyright">© 2020 Sumit Chakrabarti.</p>
-  </div>
+      <article class="job job-lead">
+        <header>
+          <h3>Murex</h3>
+          <p>Capital markets software<br>Singapore, since May 2022</p>
+        </header>
+        <ol class="roles">
+          <li class="role is-now">
+            <h4>Senior Consultant</h4>
+            <p class="when">Dec 2026 to present</p>
+            <p>I contribute to the implementation of Murex’s SaaS platform for enterprise financial institutions, and build AI-powered tools and agents that automate operational work for the DevOps team.</p>
+          </li>
+          <li class="role">
+            <h4>Consultant</h4>
+            <p class="when">May 2023 to Dec 2026</p>
+            <p>I led the environment management workstream on major MX.3 upgrades and implementations across APAC.</p>
+            <ul>
+              <li>Delivered projects for major financial institutions in Singapore, Thailand, India, South Korea and Australia</li>
+              <li>Implemented ServiceNow to streamline incident management, case management and regional support</li>
+              <li>Managed application configurations across implementations, upgrades and scope extensions</li>
+              <li>Supported pre-sales with technical demonstrations and proofs of concept</li>
+            </ul>
+          </li>
+          <li class="role">
+            <h4>Graduate Trainee</h4>
+            <p class="when">May 2022 to May 2023</p>
+            <p>I supported clients across Asia-Pacific day to day, while building my foundations in MX.3, Linux, Bash, Git and relational databases.</p>
+          </li>
+        </ol>
+      </article>
 
+      <article class="job">
+        <header>
+          <h3>Cognizant</h3>
+          <p>Kolkata, 2021 to 2022</p>
+        </header>
+        <ol class="roles">
+          <li class="role">
+            <h4>Programmer Analyst Trainee</h4>
+            <p class="when">Aug 2021 to May 2022</p>
+            <p>I was a SharePoint and web developer for PepsiCo. I designed and built custom sites for their Commercial Engineering team, and worked in React and SPFx on a contract management system planned for seven geographies.</p>
+          </li>
+          <li class="role">
+            <h4>Intern</h4>
+            <p class="when">Feb 2021 to Jun 2021</p>
+            <p>Thirteen weeks of SharePoint development, ending in a complete project built with React and TypeScript.</p>
+          </li>
+        </ol>
+      </article>
+
+      <article class="job">
+        <header>
+          <h3>Devriel Technologies</h3>
+          <p>Kolkata, 2019 to 2021</p>
+        </header>
+        <ol class="roles">
+          <li class="role">
+            <h4>Co-founder</h4>
+            <p class="when">Oct 2019 to Jan 2021</p>
+            <p>I managed the Gourmet Food Cafeteria Management System, designed to serve more than 3,000 students, faculty and staff and to handle $100,000 in transactions a year.</p>
+          </li>
+        </ol>
+      </article>
+
+      <article class="job">
+        <header>
+          <h3>Magus Customer Dialog</h3>
+          <p>Kolkata, 2017</p>
+        </header>
+        <ol class="roles">
+          <li class="role">
+            <h4>Intern</h4>
+            <p class="when">Jun 2017</p>
+            <p>I handled processes for a leading Indian retail chain.</p>
+          </li>
+        </ol>
+      </article>
+
+      <div class="kit">
+        <h3>What I work with</h3>
+        <dl>
+          <div><dt>Platforms and operations</dt><dd>Murex MX.3, Linux, Bash, Git, ServiceNow</dd></div>
+          <div><dt>Databases</dt><dd>Oracle, Sybase, PostgreSQL, Microsoft SQL Server</dd></div>
+          <div><dt>Development</dt><dd>Python, React, TypeScript, JavaScript, SharePoint SPFx, Power Automate</dd></div>
+          <div><dt>Delivery</dt><dd>Environment, configuration and incident management, troubleshooting, pre-sales</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="tube" id="youtube">
+      <svg class="wall" aria-hidden="true"><use href="#wall"/></svg>
+      <div class="wrap tube-in">
+        <div class="tube-head">
+          <h2>Sorted with Sumit</h2>
+          <p>My YouTube channel on money, careers and life for young Indians in their twenties. It’s there to help you avoid the common mistakes, with no trading scams and no get-rich-quick shortcuts.</p>
+        </div>
+        <div class="player glass">
+          <div class="screen" id="screen">
+            <button type="button" id="play" data-list="UUA8b9osaa1Umd0J4Cu8qJ6Q">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.9.9 0 0 0 1.4.8l10.3-6.8a.9.9 0 0 0 0-1.6L9.4 4.4A.9.9 0 0 0 8 5.2Z"/></svg>
+              <span>Play the latest videos</span>
+            </button>
+          </div>
+          <div class="player-foot">
+            <p>Personal finance, career guidance, side hustles and mindset</p>
+            <a class="btn btn-main" href="https://www.youtube.com/@sortedwithsumit?sub_confirmation=1">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap awards" id="achievements">
+      <div class="awards-head">
+        <h2>Quizzes and debates have shaped how I think.</h2>
+        <p>Three wins and three podium finishes at university, after topping my school in the ICSE exams.</p>
+      </div>
+      <ol class="wins">
+        <li><h3>Parampara Quiz</h3><p class="rank">Winner, 2019</p><p>An open general quiz with over 300 participants, run by the Atmadweep Quiz Club.</p></li>
+        <li><h3>Ingenious Fain</h3><p class="rank">Winner, 2018</p><p>An Oxford-style debate at J.D. Birla Institute.</p></li>
+        <li><h3>Some Like It Correct</h3><p class="rank">Winner, 2017</p><p>Jadavpur University’s annual technology and business quiz.</p></li>
+      </ol>
+      <ul class="podium">
+        <li><h3>NTPC Electron Quiz</h3><p>Third in the Kolkata regional round, and qualified for the national finals</p><span>2018</span></li>
+        <li><h3>Jefferson Debates</h3><p>Third, hosted by the US Consulate General, Kolkata and iLead Institute</p><span>2017</span></li>
+        <li><h3>Face Off</h3><p>Third, Oxford-style debate at IIEST Shibpur</p><span>2017</span></li>
+        <li><h3>School ICSE topper</h3><p>Don Bosco School, Liluah, with 95.4%</p><span>2014</span></li>
+      </ul>
+    </section>
+
+    <section class="wrap edu" id="education">
+      <h2>Education</h2>
+      <div class="edu-grid">
+        <article>
+          <h3>Heritage Institute of Technology, Kolkata</h3>
+          <p class="when">BTech in Computer Engineering, 2017 to 2021</p>
+          <p>I sat on the core committees of the Heritage Parliamentary Debate and the Heritage Quiz Festival in 2018, and organised the Biz-Tech Quiz in 2019. I was also a member of the Debating Society, the Atmadweep Quiz Club and the Entrepreneurship Development Cell.</p>
+        </article>
+        <article>
+          <h3>Don Bosco School, Park Circus, Kolkata</h3>
+          <p class="when">Science, 2014 to 2016</p>
+          <p>I was on the school quiz team, ran events for the Quiz and Dramatics clubs, and won multiple inter-school competitions in both.</p>
+        </article>
+      </div>
+      <div class="beyond">
+        <div><h3>Away from work</h3><p>I’m an avid investor, drawn to global markets, economics and portfolio construction. I also sing and play the guitar, which I taught myself from YouTube lessons.</p></div>
+        <div><h3>Languages</h3><p>English, Bengali and Hindi, all at native or bilingual level.</p></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <svg class="wall" aria-hidden="true"><use href="#wall"/></svg>
+      <div class="contact-card glass">
+        <h2>Let’s talk.</h2>
+        <p>About fintech, AI in engineering, the channel, or a good quiz question.</p>
+        <a class="btn btn-main" href="mailto:sumitgeneralmail@gmail.com">Email me</a>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/sumitchakrabartiofficial/">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@sortedwithsumit">YouTube</a></li>
+          <li><a href="https://github.com/sumit9898">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>© 2026 Sumit Chakrabarti</p>
+    <p>Portrait by Saikat Kundu</p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
-
 </html>
