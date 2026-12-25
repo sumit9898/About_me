@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#05070f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="16x16">
-  <link rel="preload" href="images/portrait.webp" as="image" imagesrcset="images/portrait-900.webp 900w, images/portrait.webp 1615w" imagesizes="(max-width: 860px) 110vw, 54vw">
+  <link rel="preload" href="images/sumit-hero.webp" as="image" imagesrcset="images/sumit-hero-760.webp 760w, images/sumit-hero.webp 1280w" imagesizes="(max-width: 860px) 92vw, 40vw">
   <script>
     // Apply a saved theme before first paint. With nothing saved, the system setting wins.
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -81,7 +81,7 @@
           </div>
         </div>
         <div class="hero-pic">
-          <img src="images/portrait.webp" srcset="images/portrait-900.webp 900w, images/portrait.webp 1615w" sizes="(max-width: 860px) 110vw, 54vw" width="1615" height="1240" alt="Sumit smiling, wearing glasses and a light blue shirt" fetchpriority="high">
+          <div class="frame glass"><img src="images/sumit-hero.webp" srcset="images/sumit-hero-760.webp 760w, images/sumit-hero.webp 1280w" sizes="(max-width: 860px) 92vw, 40vw" width="1280" height="1550" alt="Sumit smiling on a hillside balcony at sunset" fetchpriority="high"></div>
           <p class="now glass"><strong>What I’m on now</strong>SaaS implementation, and AI agents that automate operations</p>
         </div>
       </div>
@@ -276,6 +276,7 @@
     <section class="contact" id="contact">
       <svg class="wall" aria-hidden="true"><use href="#wall"/></svg>
       <div class="contact-card glass">
+        <img src="images/sumit-contact.webp" width="460" height="460" alt="Portrait of Sumit in a patterned shirt" loading="lazy">
         <h2>Let’s talk.</h2>
         <p>About fintech, AI in engineering, the channel, or a good quiz question.</p>
         <a class="btn btn-main" href="mailto:sumitgeneralmail@gmail.com">Email me</a>
@@ -290,7 +291,6 @@
 
   <footer class="wrap foot">
     <p>© 2026 Sumit Chakrabarti</p>
-    <p>Portrait by Saikat Kundu</p>
   </footer>
 
   <script src="js/main.js" defer></script>
