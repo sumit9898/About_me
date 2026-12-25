@@ -146,21 +146,27 @@ h1 span { display: block; }
 .story .w.on { opacity: 1; }
 
 /* Reach */
-.reach { display: grid; grid-template: "text map" auto "places map" 1fr / minmax(0, 1fr) minmax(0, 1.6fr); column-gap: clamp(28px, 4vw, 64px); }
+.reach-asia { display: grid; grid-template: "text map" auto "places map" 1fr / minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(32px, 6vw, 96px); }
 .reach-text { grid-area: text; }
 .reach-text p { margin-top: 24px; max-width: 31em; color: var(--ink-2); }
-.places { grid-area: places; align-self: start; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 36px; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; }
-.places li { padding-block: 9px; border-top: 1px solid var(--line); }
+.places { grid-area: places; align-self: start; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 36px; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+.places li { padding-block: 10px; border-top: 1px solid var(--line); }
 .places .home { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.5rem; }
 .places span { font-size: 1rem; font-weight: 500; letter-spacing: -.01em; color: var(--accent); }
-.map { grid-area: map; align-self: center; width: calc(100% + var(--gutter)); height: auto; fill: none; stroke-linecap: round; }
-.land { stroke: var(--dot); stroke-width: 7; }
-.hot { stroke: var(--accent); stroke-width: 8.5; }
-.arc { stroke: light-dark(#e2672a, #ffa06e); stroke-width: 3; }
-.pin { fill: light-dark(#e2672a, #ffa06e); stroke: var(--bg); stroke-width: 3.5; }
-.halo { fill: light-dark(#e2672a, #ffa06e); opacity: .22; transform-box: fill-box; transform-origin: center; }
-.pulse { opacity: 0; }
-.names { fill: var(--ink); font-size: 25px; font-weight: 650; letter-spacing: -.015em; stroke: var(--bg); stroke-width: 8; stroke-linejoin: round; paint-order: stroke; }
+.reach-world { margin-top: clamp(72px, 9vw, 128px); }
+.reach-world h3 { max-width: 17em; font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -.034em; font-weight: 700; }
+.map { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; }
+.map-asia { grid-area: map; align-self: center; -webkit-mask: linear-gradient(transparent, #000 13%); mask: linear-gradient(transparent, #000 13%); }
+.map-world { margin-top: clamp(24px, 3vw, 40px); }
+.land { stroke: var(--dot); stroke-width: 8.5; }
+.hot { stroke: var(--accent); stroke-width: 10; }
+.arc { stroke: light-dark(#e2672a, #ffa06e); stroke-width: 4; }
+.pin, .base { fill: light-dark(#e2672a, #ffa06e); stroke: var(--bg); stroke-width: 4; }
+.halo { fill: light-dark(#e2672a, #ffa06e); opacity: .24; }
+.map-world .land { stroke-width: 7.5; }
+.map-world .hot { stroke-width: 8.5; }
+.map-world .arc { stroke-width: 3; }
+.names { fill: var(--ink); font-size: 22px; font-weight: 650; letter-spacing: -.015em; stroke: var(--bg); stroke-width: 8; stroke-linejoin: round; paint-order: stroke; }
 
 /* Work */
 .work { padding-top: var(--gap); }
@@ -254,8 +260,9 @@ h1 span { display: block; }
   .now { left: var(--gutter); right: var(--gutter); bottom: 20px; width: auto; }
   .job, .tube-head, .edu-grid, .beyond { grid-template-columns: minmax(0, 1fr); }
   .job > header { position: static; }
-  .reach { grid-template: "text" "map" "places" / minmax(0, 1fr); }
-  .map { width: calc(100% + var(--gutter) * 2); margin: 28px calc(var(--gutter) * -1) 0; }
+  .reach-asia { grid-template: "text" "map" "places" / minmax(0, 1fr); }
+  .map-asia { margin-top: 20px; }
+  .map-world { width: calc(100% + var(--gutter) * 2 - 12px); margin-inline: calc(var(--gutter) * -1 + 6px); }
   .wins { grid-template-columns: 1fr; }
   .wins li { min-height: 0; }
   .wins li:first-child { min-height: 260px; }
@@ -264,7 +271,9 @@ h1 span { display: block; }
 }
 @media (max-width: 600px) {
   .names { font-size: 36px; stroke-width: 11; }
-  .arc { stroke-width: 4; }
+  .map-world .arc { stroke-width: 5; }
+  .map-world .pin { r: 12px; stroke-width: 5; }
+  .map-world .base { r: 16px; }
   .role { grid-template-columns: 1fr; gap: 2px; }
   .role > p:not(.when) { margin-top: 8px; }
   .kit dl { grid-template-columns: 1fr; }
@@ -282,12 +291,14 @@ h1 span { display: block; }
   .now { animation: rise .9s var(--ease) .45s backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
 
-  .pulse { animation: pulse 3.2s ease-out infinite; }
-  @keyframes pulse { from { opacity: .4; transform: scale(.5); } to { opacity: 0; transform: scale(3.4); } }
+  /* Lines leave Singapore once the map is on screen; each pin lands as its line arrives */
+  .arc { stroke-dasharray: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.45, 0, .2, 1); }
+  .pin { transition: opacity .35s .95s; }
+  .names { transition: opacity .5s .9s; }
+  .map.wait .arc { stroke-dashoffset: 1; }
+  .map.wait .pin, .map.wait .names { opacity: 0; }
 
   @supports (animation-timeline: view()) {
-    .arc { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 90% cover 55%; }
-    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     .player { animation: grow linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes grow { from { transform: scale(.9); } to { transform: none; } }
   }

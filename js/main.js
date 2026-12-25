@@ -74,6 +74,18 @@
     light();
   }
 
+  // Map lines draw once, when most of the map is in view
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.remove('wait');
+        seen.unobserve(e.target);
+      });
+    }, { threshold: 0.45 });
+    document.querySelectorAll('.map').forEach((m) => { m.classList.add('wait'); seen.observe(m); });
+  }
+
   // YouTube loads only when asked for. The list is the channel's uploads, newest first.
   const play = document.getElementById('play');
   play.addEventListener('click', () => {
