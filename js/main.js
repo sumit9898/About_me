@@ -74,16 +74,25 @@
     light();
   }
 
-  // Map lines draw once, when most of the map is in view
-  if (!calm.matches && 'IntersectionObserver' in window) {
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.remove('wait');
-        seen.unobserve(e.target);
+  // Map lines spread out from Singapore on the way down, and pull back in on the way up.
+  // The gap between the two limits stops them flickering around a single point.
+  if (!calm.matches) {
+    const maps = [...document.querySelectorAll('.map')];
+    maps.forEach((m) => m.classList.add('wait'));
+    let mapQueued = false;
+    const drawMaps = () => {
+      mapQueued = false;
+      maps.forEach((m) => {
+        const box = m.getBoundingClientRect();
+        const middle = (box.top + box.height / 2) / innerHeight;
+        if (middle < 0.68) m.classList.remove('wait');
+        else if (middle > 0.74) m.classList.add('wait');
       });
-    }, { threshold: 0.45 });
-    document.querySelectorAll('.map').forEach((m) => { m.classList.add('wait'); seen.observe(m); });
+    };
+    const queueMaps = () => { if (!mapQueued) { mapQueued = true; requestAnimationFrame(drawMaps); } };
+    addEventListener('scroll', queueMaps, { passive: true });
+    addEventListener('resize', queueMaps);
+    drawMaps();
   }
 
   // YouTube loads only when asked for. The list is the channel's uploads, newest first.
