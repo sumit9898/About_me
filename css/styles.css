@@ -146,18 +146,21 @@ h1 span { display: block; }
 .story .w.on { opacity: 1; }
 
 /* Reach */
-.reach h2 { max-width: 15em; }
-.map { width: 100%; height: auto; margin-block: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 52px); fill: none; stroke-linecap: round; }
+.reach { display: grid; grid-template: "text map" auto "places map" 1fr / minmax(0, 1fr) minmax(0, 1.6fr); column-gap: clamp(28px, 4vw, 64px); }
+.reach-text { grid-area: text; }
+.reach-text p { margin-top: 24px; max-width: 31em; color: var(--ink-2); }
+.places { grid-area: places; align-self: start; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 36px; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; }
+.places li { padding-block: 9px; border-top: 1px solid var(--line); }
+.places .home { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.5rem; }
+.places span { font-size: 1rem; font-weight: 500; letter-spacing: -.01em; color: var(--accent); }
+.map { grid-area: map; align-self: center; width: calc(100% + var(--gutter)); height: auto; fill: none; stroke-linecap: round; }
 .land { stroke: var(--dot); stroke-width: 7; }
 .hot { stroke: var(--accent); stroke-width: 8.5; }
 .arc { stroke: light-dark(#e2672a, #ffa06e); stroke-width: 3; }
 .pin { fill: light-dark(#e2672a, #ffa06e); stroke: var(--bg); stroke-width: 3.5; }
-.halo { fill: light-dark(#e2672a, #ffa06e); opacity: .22; }
-.names { fill: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.015em; stroke: var(--bg); stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
-.reach-lists { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 36px clamp(28px, 4.5vw, 72px); }
-.reach-lists h3 { font-size: 1.1875rem; letter-spacing: -.016em; }
-.reach-lists p { margin-top: 10px; color: var(--ink-2); }
-.reach-lists .markets p { font-size: clamp(1.375rem, 2.1vw, 1.75rem); line-height: 1.32; font-weight: 600; letter-spacing: -.024em; color: var(--ink); }
+.halo { fill: light-dark(#e2672a, #ffa06e); opacity: .22; transform-box: fill-box; transform-origin: center; }
+.pulse { opacity: 0; }
+.names { fill: var(--ink); font-size: 25px; font-weight: 650; letter-spacing: -.015em; stroke: var(--bg); stroke-width: 8; stroke-linejoin: round; paint-order: stroke; }
 
 /* Work */
 .work { padding-top: var(--gap); }
@@ -249,8 +252,10 @@ h1 span { display: block; }
   .hero-pic { margin-inline: calc(var(--gutter) * -1); }
   .hero-pic img { width: 116%; margin-left: -6%; }
   .now { left: var(--gutter); right: var(--gutter); bottom: 20px; width: auto; }
-  .reach-lists, .job, .tube-head, .edu-grid, .beyond { grid-template-columns: minmax(0, 1fr); }
+  .job, .tube-head, .edu-grid, .beyond { grid-template-columns: minmax(0, 1fr); }
   .job > header { position: static; }
+  .reach { grid-template: "text" "map" "places" / minmax(0, 1fr); }
+  .map { width: calc(100% + var(--gutter) * 2); margin: 28px calc(var(--gutter) * -1) 0; }
   .wins { grid-template-columns: 1fr; }
   .wins li { min-height: 0; }
   .wins li:first-child { min-height: 260px; }
@@ -258,11 +263,8 @@ h1 span { display: block; }
   .screen { border-radius: 21px; }
 }
 @media (max-width: 600px) {
-  .names { display: none; }
-  .land { stroke-width: 8; }
-  .hot { stroke-width: 10; }
-  .arc { stroke-width: 5; }
-  .pin { r: 13px; }
+  .names { font-size: 36px; stroke-width: 11; }
+  .arc { stroke-width: 4; }
   .role { grid-template-columns: 1fr; gap: 2px; }
   .role > p:not(.when) { margin-top: 8px; }
   .kit dl { grid-template-columns: 1fr; }
@@ -279,6 +281,9 @@ h1 span { display: block; }
   .hero-pic img { animation: rise 1.1s var(--ease) .05s backwards; }
   .now { animation: rise .9s var(--ease) .45s backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+
+  .pulse { animation: pulse 3.2s ease-out infinite; }
+  @keyframes pulse { from { opacity: .4; transform: scale(.5); } to { opacity: 0; transform: scale(3.4); } }
 
   @supports (animation-timeline: view()) {
     .arc { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 90% cover 55%; }
